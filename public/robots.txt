@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /super-admin
+Disallow: /partner
+Disallow: /cart
+Disallow: /checkout
+Disallow: /login
+Disallow: /profile
+Disallow: /orders
+
+Sitemap: https://mafth.in/sitemap.xml

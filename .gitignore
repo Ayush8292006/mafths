@@ -1,0 +1,9 @@
+/node_modules
+# secrets & runtime
+.env
+.env.*
+!.env.example
+server/.env
+server/uploads/
+test-artifacts/
+node_modules/

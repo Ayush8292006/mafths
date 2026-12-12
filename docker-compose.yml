@@ -1,0 +1,17 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mafth-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_dev_pw
+      MYSQL_DATABASE: mafth
+      MYSQL_USER: mafth
+      MYSQL_PASSWORD: mafth_dev_pw
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3307:3306"
+    volumes:
+      - mafth_mysql:/var/lib/mysql
+volumes:
+  mafth_mysql:

@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #0A5A41;
+  --brand-dark: #05342A;
+  --marigold: #FFC21F;
+  --ink: #0D1B16;
+  --mist: #F6F9F7;
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--ink);
+    background-color: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background: #FFE08A;
+    color: #0D1B16;
+  }
+
+  .text-display-1 {
+    font-size: clamp(2rem, 4.5vw, 3.75rem);
+    line-height: 1.05;
+  }
+  .text-display-2 {
+    font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+    line-height: 1.1;
+  }
+  .text-title-1 {
+    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+    line-height: 1.2;
+  }
+}
+
+@layer components {
+  /* Shared buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-brand-700 text-white text-sm font-semibold hover:bg-brand-800 transition-colors disabled:opacity-50;
+  }
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-marigold-400 text-black text-sm font-bold hover:bg-marigold-300 transition-colors;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md border border-mist-300 bg-white text-black text-sm font-semibold hover:border-brand-600 hover:text-brand-700 transition-colors;
+  }
+  .input {
+    @apply w-full px-3 py-2.5 rounded-md border border-mist-300 bg-white text-sm text-black placeholder:text-grey-400 focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-100 transition;
+  }
+  .card {
+    @apply bg-white border border-mist-300 rounded-lg;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold;
+  }
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #F6F9F7; }
+::-webkit-scrollbar-thumb { background: #A8B8B1; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #0B6B4C; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, #EEF3F0 25%, #F6F9F7 50%, #EEF3F0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation-duration: 120s; }
+}

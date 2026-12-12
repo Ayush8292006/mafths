@@ -1,0 +1,41 @@
+# Render Blueprint - backend API (the React frontend goes on Vercel).
+services:
+  - type: web
+    name: mafth-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm run start:render
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.12.0
+      - key: NODE_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: RAZORPAY_MODE
+        value: test
+      - key: PAYOUT_PROVIDER
+        value: manual
+      - key: ALLOW_SOURCE_REFUND
+        value: "true"
+      - key: ALLOW_DEMO_SEED
+        value: "false"
+      - key: FRONTEND_ORIGIN        # your Vercel URL, e.g. https://mafth.vercel.app
+        sync: false
+      - key: DATABASE_URL           # mysql://user:pass@host:port/db  (external MySQL 8)
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: BANK_DATA_KEY
+        generateValue: true

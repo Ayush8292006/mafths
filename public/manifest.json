@@ -1,0 +1,16 @@
+{
+  "short_name": "MAFTH",
+  "name": "MAFTH — Premium Indian Marketplace",
+  "icons": [
+    {
+      "src": "/logo.jpg",
+      "type": "image/jpeg",
+      "sizes": "192x192 512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#F6F9F7",
+  "theme_color": "#0A5A41",
+  "display": "standalone",
+  "orientation": "portrait"
+}

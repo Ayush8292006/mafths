@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1796328289937,
+      "tag": "0000_sturdy_energizer",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1796657554763,
+      "tag": "0001_nosy_swordsman",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1797020000000,
+      "tag": "0002_influencer_tracking",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1797030000000,
+      "tag": "0003_team_must_change_pw",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1797040000000,
+      "tag": "0004_wallet_withdrawals",
+      "breakpoints": true
+    }
+  ]
+}
