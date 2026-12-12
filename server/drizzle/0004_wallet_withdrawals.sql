@@ -15,8 +15,8 @@ CREATE TABLE `withdrawal_requests` (
 	`processed_at` timestamp,
 	`note` varchar(300),
 	`idempotency_key` varchar(120) NOT NULL,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
-	`updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	`updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	CONSTRAINT `withdrawal_requests_id` PRIMARY KEY(`id`),
 	CONSTRAINT `uq_wd_idem` UNIQUE(`idempotency_key`)
 );

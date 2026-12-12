@@ -21,7 +21,7 @@ CREATE TABLE `customer_bank_accounts` (
 	`upi_id_enc` text,
 	`is_default` boolean NOT NULL DEFAULT false,
 	`verified_at` timestamp,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	`deleted_at` timestamp,
 	CONSTRAINT `customer_bank_accounts_id` PRIMARY KEY(`id`)
 );
@@ -46,7 +46,7 @@ CREATE TABLE `vendor_ledger` (
 	`amount_paise` int NOT NULL,
 	`ref_key` varchar(120) NOT NULL,
 	`note` varchar(255),
-	`created_at` timestamp NOT NULL DEFAULT (now()),
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	CONSTRAINT `vendor_ledger_id` PRIMARY KEY(`id`),
 	CONSTRAINT `uq_vl_ref` UNIQUE(`ref_key`)
 );
@@ -61,7 +61,7 @@ CREATE TABLE `wallet_transactions` (
 	`refund_id` bigint unsigned,
 	`ref_key` varchar(120) NOT NULL,
 	`reason` varchar(255),
-	`created_at` timestamp NOT NULL DEFAULT (now()),
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	CONSTRAINT `wallet_transactions_id` PRIMARY KEY(`id`),
 	CONSTRAINT `uq_wtx_ref` UNIQUE(`ref_key`)
 );
@@ -70,8 +70,8 @@ CREATE TABLE `wallets` (
 	`id` bigint unsigned AUTO_INCREMENT NOT NULL,
 	`user_id` bigint unsigned NOT NULL,
 	`balance_paise` int NOT NULL DEFAULT 0,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
-	`updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	`updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	CONSTRAINT `wallets_id` PRIMARY KEY(`id`),
 	CONSTRAINT `uq_wallet_user` UNIQUE(`user_id`)
 );

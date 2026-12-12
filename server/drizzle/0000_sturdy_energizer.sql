@@ -9,8 +9,8 @@ CREATE TABLE `addresses` (
 	`state` varchar(80) NOT NULL,
 	`pincode` varchar(10) NOT NULL,
 	`is_default` boolean NOT NULL DEFAULT false,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
-	`updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	`updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	`deleted_at` timestamp,
 	CONSTRAINT `addresses_id` PRIMARY KEY(`id`)
 );
@@ -23,7 +23,7 @@ CREATE TABLE `audit_logs` (
 	`entity` varchar(60),
 	`entity_id` varchar(60),
 	`detail` json,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	CONSTRAINT `audit_logs_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
@@ -34,8 +34,8 @@ CREATE TABLE `cart_items` (
 	`size` varchar(40) NOT NULL DEFAULT 'Standard',
 	`color` varchar(60) NOT NULL DEFAULT 'Default',
 	`quantity` int NOT NULL DEFAULT 1,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
-	`updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	`updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	CONSTRAINT `cart_items_id` PRIMARY KEY(`id`),
 	CONSTRAINT `uq_cart_line` UNIQUE(`cart_id`,`product_id`,`size`,`color`)
 );
@@ -44,8 +44,8 @@ CREATE TABLE `carts` (
 	`id` bigint unsigned AUTO_INCREMENT NOT NULL,
 	`user_id` bigint unsigned NOT NULL,
 	`coupon_code` varchar(40),
-	`created_at` timestamp NOT NULL DEFAULT (now()),
-	`updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	`updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	CONSTRAINT `carts_id` PRIMARY KEY(`id`),
 	CONSTRAINT `uq_cart_user` UNIQUE(`user_id`)
 );
@@ -57,8 +57,8 @@ CREATE TABLE `categories` (
 	`name` varchar(120) NOT NULL,
 	`enabled` boolean NOT NULL DEFAULT true,
 	`sort` int NOT NULL DEFAULT 0,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
-	`updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	`updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	CONSTRAINT `categories_id` PRIMARY KEY(`id`),
 	CONSTRAINT `uq_cat` UNIQUE(`department_id`,`slug`)
 );
@@ -73,7 +73,7 @@ CREATE TABLE `coin_ledger` (
 	`reason` varchar(255),
 	`expires_at` timestamp,
 	`ref_key` varchar(120),
-	`created_at` timestamp NOT NULL DEFAULT (now()),
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	CONSTRAINT `coin_ledger_id` PRIMARY KEY(`id`),
 	CONSTRAINT `uq_coin_ref` UNIQUE(`ref_key`)
 );
@@ -86,8 +86,8 @@ CREATE TABLE `customers` (
 	`blocked_reason` varchar(255),
 	`blocked_at` timestamp,
 	`auto_blocked` boolean NOT NULL DEFAULT false,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
-	`updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	`updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	CONSTRAINT `customers_id` PRIMARY KEY(`id`),
 	CONSTRAINT `uq_customers_user` UNIQUE(`user_id`)
 );
@@ -101,8 +101,8 @@ CREATE TABLE `departments` (
 	`description` varchar(500),
 	`enabled` boolean NOT NULL DEFAULT true,
 	`sort` int NOT NULL DEFAULT 0,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
-	`updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	`updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	CONSTRAINT `departments_id` PRIMARY KEY(`id`),
 	CONSTRAINT `uq_dept_slug` UNIQUE(`slug`)
 );
@@ -116,7 +116,7 @@ CREATE TABLE `email_outbox` (
 	`status` enum('QUEUED','SENT','FAILED','PREVIEW') NOT NULL DEFAULT 'QUEUED',
 	`error` varchar(500),
 	`sent_at` timestamp,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	CONSTRAINT `email_outbox_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
@@ -144,7 +144,7 @@ CREATE TABLE `order_items` (
 	`line_total_paise` int NOT NULL DEFAULT 0,
 	`discount_share_paise` int NOT NULL DEFAULT 0,
 	`refunded_qty` int NOT NULL DEFAULT 0,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	CONSTRAINT `order_items_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
@@ -155,7 +155,7 @@ CREATE TABLE `order_status_history` (
 	`status` varchar(40) NOT NULL,
 	`note` varchar(500),
 	`actor_user_id` bigint unsigned,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	CONSTRAINT `order_status_history_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
@@ -179,8 +179,8 @@ CREATE TABLE `orders` (
 	`reserved_until` timestamp,
 	`coins_earned` int NOT NULL DEFAULT 0,
 	`coins_earned_credited` boolean NOT NULL DEFAULT false,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
-	`updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	`updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	CONSTRAINT `orders_id` PRIMARY KEY(`id`),
 	CONSTRAINT `uq_order_no` UNIQUE(`order_no`)
 );
@@ -191,7 +191,7 @@ CREATE TABLE `password_resets` (
 	`token_hash` varchar(64) NOT NULL,
 	`expires_at` timestamp NOT NULL,
 	`used_at` timestamp,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	CONSTRAINT `password_resets_id` PRIMARY KEY(`id`),
 	CONSTRAINT `uq_pr_hash` UNIQUE(`token_hash`)
 );
@@ -206,8 +206,8 @@ CREATE TABLE `payments` (
 	`amount_paise` int NOT NULL DEFAULT 0,
 	`status` enum('CREATED','AUTHORIZED','CAPTURED','FAILED','REFUNDED') NOT NULL DEFAULT 'CREATED',
 	`raw` json,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
-	`updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	`updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	CONSTRAINT `payments_id` PRIMARY KEY(`id`),
 	CONSTRAINT `uq_pay_rzp` UNIQUE(`razorpay_payment_id`)
 );
@@ -221,7 +221,7 @@ CREATE TABLE `payouts` (
 	`period_end` timestamp,
 	`paid_at` timestamp,
 	`reference` varchar(80),
-	`created_at` timestamp NOT NULL DEFAULT (now()),
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	CONSTRAINT `payouts_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
@@ -231,7 +231,7 @@ CREATE TABLE `product_reviews` (
 	`user_id` bigint unsigned NOT NULL,
 	`rating` int NOT NULL,
 	`body` text,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	CONSTRAINT `product_reviews_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
@@ -263,8 +263,8 @@ CREATE TABLE `products` (
 	`rejection_note` varchar(500),
 	`seo_title` varchar(200),
 	`seo_description` varchar(400),
-	`created_at` timestamp NOT NULL DEFAULT (now()),
-	`updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	`updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	`deleted_at` timestamp,
 	CONSTRAINT `products_id` PRIMARY KEY(`id`),
 	CONSTRAINT `uq_prod_slug` UNIQUE(`slug`)
@@ -276,7 +276,7 @@ CREATE TABLE `refresh_tokens` (
 	`token_hash` varchar(64) NOT NULL,
 	`expires_at` timestamp NOT NULL,
 	`revoked_at` timestamp,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	CONSTRAINT `refresh_tokens_id` PRIMARY KEY(`id`),
 	CONSTRAINT `uq_rt_hash` UNIQUE(`token_hash`)
 );
@@ -294,8 +294,8 @@ CREATE TABLE `refunds` (
 	`idempotency_key` varchar(120) NOT NULL,
 	`reason` varchar(500),
 	`breakdown` json,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
-	`updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	`updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	CONSTRAINT `refunds_id` PRIMARY KEY(`id`),
 	CONSTRAINT `uq_refund_idem` UNIQUE(`idempotency_key`)
 );
@@ -315,8 +315,8 @@ CREATE TABLE `returns` (
 	`received_at` timestamp,
 	`refund_destination` enum('SOURCE','COINS'),
 	`resellable` boolean NOT NULL DEFAULT true,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
-	`updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	`updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	CONSTRAINT `returns_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
@@ -338,14 +338,14 @@ CREATE TABLE `search_logs` (
 	`user_id` bigint unsigned,
 	`term` varchar(160) NOT NULL,
 	`result_count` int NOT NULL DEFAULT 0,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	CONSTRAINT `search_logs_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
 CREATE TABLE `settings` (
 	`key` varchar(80) NOT NULL,
 	`value` json NOT NULL,
-	`updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	CONSTRAINT `settings_key` PRIMARY KEY(`key`)
 );
 --> statement-breakpoint
@@ -360,8 +360,8 @@ CREATE TABLE `sub_orders` (
 	`commission_paise` int NOT NULL DEFAULT 0,
 	`vendor_payout_paise` int NOT NULL DEFAULT 0,
 	`delivered_at` timestamp,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
-	`updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	`updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	CONSTRAINT `sub_orders_id` PRIMARY KEY(`id`),
 	CONSTRAINT `uq_sub_no` UNIQUE(`sub_no`)
 );
@@ -373,8 +373,8 @@ CREATE TABLE `subcategories` (
 	`name` varchar(120) NOT NULL,
 	`enabled` boolean NOT NULL DEFAULT true,
 	`sort` int NOT NULL DEFAULT 0,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
-	`updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	`updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	CONSTRAINT `subcategories_id` PRIMARY KEY(`id`),
 	CONSTRAINT `uq_sub` UNIQUE(`category_id`,`slug`)
 );
@@ -388,8 +388,8 @@ CREATE TABLE `support_tickets` (
 	`issue_type` enum('DELIVERY','PRODUCT_ISSUE','PAYMENT','REFUND','RETURN','OTHER') NOT NULL,
 	`subject` varchar(200) NOT NULL,
 	`status` enum('OPEN','IN_PROGRESS','RESOLVED','CLOSED') NOT NULL DEFAULT 'OPEN',
-	`created_at` timestamp NOT NULL DEFAULT (now()),
-	`updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	`updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	CONSTRAINT `support_tickets_id` PRIMARY KEY(`id`),
 	CONSTRAINT `uq_ticket_no` UNIQUE(`ticket_no`)
 );
@@ -402,7 +402,7 @@ CREATE TABLE `ticket_attachments` (
 	`stored_name` varchar(120) NOT NULL,
 	`mime` varchar(80) NOT NULL,
 	`size_bytes` int NOT NULL,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	CONSTRAINT `ticket_attachments_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
@@ -412,7 +412,7 @@ CREATE TABLE `ticket_messages` (
 	`author_user_id` bigint unsigned NOT NULL,
 	`author_role` enum('SUPER_ADMIN','ADMIN','VENDOR','CUSTOMER') NOT NULL,
 	`body` text NOT NULL,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	CONSTRAINT `ticket_messages_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
@@ -425,8 +425,8 @@ CREATE TABLE `users` (
 	`phone` varchar(20),
 	`password_hash` varchar(100) NOT NULL,
 	`last_login_at` timestamp,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
-	`updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	`updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	`deleted_at` timestamp,
 	CONSTRAINT `users_id` PRIMARY KEY(`id`),
 	CONSTRAINT `uq_users_email` UNIQUE(`email`)
@@ -446,8 +446,8 @@ CREATE TABLE `vendor_applications` (
 	`decision_note` varchar(500),
 	`decided_by` bigint unsigned,
 	`vendor_id` bigint unsigned,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
-	`updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	`updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	CONSTRAINT `vendor_applications_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
@@ -459,7 +459,7 @@ CREATE TABLE `vendors` (
 	`name` varchar(150) NOT NULL,
 	`status` enum('PENDING','ACTIVE','SUSPENDED','REJECTED') NOT NULL DEFAULT 'PENDING',
 	`commission_bps` int NOT NULL DEFAULT 1200,
-	`allowed_categories` json NOT NULL DEFAULT ('[]'),
+	`allowed_categories` json NOT NULL,
 	`location` varchar(150),
 	`tagline` varchar(255),
 	`origin_story` text,
@@ -471,8 +471,8 @@ CREATE TABLE `vendors` (
 	`rating_x100` int NOT NULL DEFAULT 0,
 	`reviews_count` int NOT NULL DEFAULT 0,
 	`metrics` json,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
-	`updated_at` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	`updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	`deleted_at` timestamp,
 	CONSTRAINT `vendors_id` PRIMARY KEY(`id`),
 	CONSTRAINT `uq_vendors_slug` UNIQUE(`slug`)
@@ -483,7 +483,7 @@ CREATE TABLE `webhook_events` (
 	`event_id` varchar(120) NOT NULL,
 	`type` varchar(60) NOT NULL,
 	`payload` json,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	CONSTRAINT `webhook_events_id` PRIMARY KEY(`id`),
 	CONSTRAINT `uq_webhook_event` UNIQUE(`event_id`)
 );
@@ -492,7 +492,7 @@ CREATE TABLE `wishlists` (
 	`id` bigint unsigned AUTO_INCREMENT NOT NULL,
 	`user_id` bigint unsigned NOT NULL,
 	`product_id` bigint unsigned NOT NULL,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	CONSTRAINT `wishlists_id` PRIMARY KEY(`id`),
 	CONSTRAINT `uq_wish` UNIQUE(`user_id`,`product_id`)
 );

@@ -1,9 +1,13 @@
-/node_modules
-# secrets & runtime
+node_modules/
+dist/
 .env
 .env.*
 !.env.example
 server/.env
 server/uploads/
 test-artifacts/
-node_modules/
+playwright-report/
+test-results/
+.vercel/
+*.log
+.DS_Store

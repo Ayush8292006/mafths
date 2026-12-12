@@ -5,7 +5,7 @@ CREATE TABLE `influencers` (
 	`status` enum('ACTIVE','PAUSED') NOT NULL DEFAULT 'ACTIVE',
 	`notes` text,
 	`created_by` int,
-	`created_at` timestamp NOT NULL DEFAULT (now()),
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	CONSTRAINT `influencers_id` PRIMARY KEY(`id`),
 	CONSTRAINT `uq_influencer_code` UNIQUE(`code`)
 );
@@ -15,7 +15,7 @@ CREATE TABLE `referral_visits` (
 	`influencer_id` int NOT NULL,
 	`visitor_id` varchar(80) NOT NULL,
 	`landing_path` varchar(300) NOT NULL DEFAULT '/',
-	`created_at` timestamp NOT NULL DEFAULT (now()),
+	`created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	CONSTRAINT `referral_visits_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint

@@ -59,7 +59,7 @@ export const vendors = mysqlTable('vendors', {
   name: varchar('name', { length: 150 }).notNull(),
   status: mysqlEnum('status', ['PENDING', 'ACTIVE', 'SUSPENDED', 'REJECTED']).notNull().default('PENDING'),
   commissionBps: int('commission_bps').notNull().default(1200), // 1200 = 12.00%
-  allowedCategories: json('allowed_categories').notNull().default(sql`('[]')`),
+  allowedCategories: json('allowed_categories').notNull().$defaultFn(() => []),
   location: varchar('location', { length: 150 }),
   tagline: varchar('tagline', { length: 255 }),
   originStory: text('origin_story'),
