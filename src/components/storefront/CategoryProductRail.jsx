@@ -11,6 +11,7 @@ export default function CategoryProductRail({
   viewAllLink,
   bg = "bg-white",
   count = 4,
+  keywords = [],
 }) {
   const displayItems = products.slice(0, count);
 
@@ -41,6 +42,22 @@ export default function CategoryProductRail({
             </Link>
           )}
         </div>
+
+        {/* Keywords for this section */}
+        {keywords.length > 0 && (
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mt-1 mb-4 sm:mb-6" aria-label="Related keywords">
+            <span className="text-[10px] uppercase font-bold tracking-wider text-grey-500 flex-shrink-0">Keywords:</span>
+            {keywords.map((kw) => (
+              <Link
+                key={kw}
+                to={`/search?q=${encodeURIComponent(kw)}`}
+                className="px-2.5 py-1 rounded-full bg-white border border-mist-300 text-[11px] font-semibold text-grey-700 hover:border-brand-600 hover:text-brand-700 whitespace-nowrap flex-shrink-0 transition-colors"
+              >
+                {kw}
+              </Link>
+            ))}
+          </div>
+        )}
 
         {/* Product Cards Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-6">

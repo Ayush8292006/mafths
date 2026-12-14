@@ -200,7 +200,7 @@ export default function App() {
           <Route path="/returns" element={<RequireRole roles={[ROLES.USER]}><MyReturnsPage /></RequireRole>} />
           <Route path="/wallet" element={<RequireRole roles={[ROLES.USER]}><WalletPage /></RequireRole>} />
           <Route path="/profile/refund-accounts" element={<RequireRole roles={[ROLES.USER]}><RefundAccountsPage /></RequireRole>} />
-          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/profile" element={<RequireRole roles={[ROLES.USER]}><ProfilePage /></RequireRole>} />
           <Route path="/help" element={<HelpPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

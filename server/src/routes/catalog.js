@@ -43,6 +43,28 @@ function score(r, terms, whole) {
   return s + r.p.rating / 100;
 }
 
+
+// When a search finds nothing, never show a dead end: look for loosely related items
+// (any-word / word-stem match), then pad with top-rated live products.
+const stemOf = (w) => (w.length > 4 ? w.replace(/(ing|es|s)$/, '') : w);
+async function similarRows(terms, limit = 12) {
+  const stems = [...new Set(terms.flatMap((w) => [w, stemOf(w), w.length >= 5 ? w.slice(0, w.length - 2) : null]).filter((x) => x && x.length >= 3))];
+  let found = [];
+  if (stems.length) {
+    const ors = stems.map((w) => { const like = `%${w.replace(/[%_\\]/g, '\\$&')}%`; return sql`(${products.title} LIKE ${like} OR ${products.brand} LIKE ${like} OR ${products.description} LIKE ${like} OR ${vendors.name} LIKE ${like} OR ${subcategories.name} LIKE ${like} OR ${departments.name} LIKE ${like})`; });
+    found = await baseSelect().where(and(live, sql`(${sql.join(ors, sql` OR `)})`)).limit(200);
+    found.sort((a, b) => score(b, stems, terms.join(' ')) - score(a, stems, terms.join(' ')));
+    found = found.slice(0, limit);
+  }
+  if (found.length < limit) {
+    const have = new Set(found.map((r) => r.p.id));
+    const top = await baseSelect().where(live).limit(100);
+    top.sort((a, b) => b.p.rating - a.p.rating);
+    for (const r of top) { if (found.length >= limit) break; if (!have.has(r.p.id)) found.push(r); }
+  }
+  return found.map(shape);
+}
+
 catalogRouter.get('/products', validate(listQuery, 'query'), asyncH(async (req, res) => {
   const q = req.valid; const conds = [live];
   if (q.department) conds.push(eq(departments.slug, q.department));
@@ -72,7 +94,8 @@ catalogRouter.get('/products', validate(listQuery, 'query'), asyncH(async (req, 
   rows.sort(sorters[q.sort]);
   if (q.q && q.page === 1) await db.insert(searchLogs).values({ userId: req.user?.id ?? null, term: q.q.toLowerCase().slice(0, 160), resultCount: rows.length });
   const total = rows.length; const start = (q.page - 1) * q.pageSize;
-  res.json({ total, page: q.page, pageSize: q.pageSize, items: rows.slice(start, start + q.pageSize).map(shape), facets });
+  const similar = total === 0 && terms.length ? await similarRows(terms) : [];
+  res.json({ total, page: q.page, pageSize: q.pageSize, items: rows.slice(start, start + q.pageSize).map(shape), facets, similar });
 }));
 const count = (arr) => Object.entries(arr.reduce((a, x) => ((a[x] = (a[x] || 0) + 1), a), {})).map(([value, count]) => ({ value, count })).sort((a, b) => b.count - a.count);
 
@@ -121,7 +144,9 @@ catalogRouter.get('/suggest', asyncH(async (req, res) => {
       .limit(5),
     db.select().from(vendors).where(and(eq(vendors.status, 'ACTIVE'), isNull(vendors.deletedAt), sql`${vendors.name} LIKE ${like}`)).limit(4),
   ]);
+  const similar = prodRows.length === 0 ? await similarRows(q.split(/\s+/).filter(Boolean).slice(0, 6), 6) : [];
   res.json({
+    similar,
     products: prodRows.map(shape),
     categories: catRows,
     vendors: vendRows.map(publicVendor),

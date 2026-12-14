@@ -178,7 +178,7 @@ export default function ListingPage() {
           subcategories: [],
           priceBounds: f.price ? [Math.floor(f.price.minPaise / 100), Math.ceil(f.price.maxPaise / 100) || 35000] : [0, 35000],
         });
-        setSimilar([]);
+        setSimilar((res.similar || []).map(normalizeProduct));
         setMoreFromSellers([]);
         setDidYouMean(null);
       } catch (err) {
@@ -224,7 +224,6 @@ export default function ListingPage() {
     const vName = facets.vendors.find((v) => v.id === vid)?.name || vid;
     activeChips.push({ label: `Seller: ${vName}`, onRemove: () => toggleMulti('vendors', selectedVendors, vid) });
   });
-  if (minRating) activeChips.push({ label: `${minRating}★ & up`, onRemove: () => patchParams({ rating: '' }) });
   if (minDiscount) activeChips.push({ label: `${minDiscount}%+ off`, onRemove: () => patchParams({ discount: '' }) });
   if (inStockOnly) activeChips.push({ label: 'In stock', onRemove: () => patchParams({ inStock: '' }) });
   if (freeDelivery) activeChips.push({ label: 'Free delivery', onRemove: () => patchParams({ freeDel: '' }) });
@@ -426,27 +425,6 @@ export default function ListingPage() {
         </div>
       )}
 
-      {/* Rating */}
-      <div className="pt-3 border-t border-mist-200">
-        <div className="text-[11px] font-bold uppercase tracking-wider text-black mb-2">Customer Rating</div>
-        <div className="space-y-1">
-          {[4.5, 4, 3].map((r) => (
-            <button
-              type="button"
-              key={r}
-              onClick={() => patchParams({ rating: minRating === r ? '' : r })}
-              className={cn(
-                'w-full text-left px-2 py-1.5 rounded flex items-center justify-between',
-                minRating === r ? 'bg-brand-700 text-white font-semibold' : 'hover:bg-mist-100 text-grey-700'
-              )}
-            >
-              <span>★ {r} & above</span>
-              {minRating === r && <Check className="w-3.5 h-3.5" />}
-            </button>
-          ))}
-        </div>
-      </div>
-
       {/* Discount % bands */}
       <div className="pt-3 border-t border-mist-200">
         <div className="text-[11px] font-bold uppercase tracking-wider text-black mb-2">Discount</div>
@@ -548,7 +526,7 @@ export default function ListingPage() {
             <div>
               <h1 className="font-display text-xl sm:text-3xl font-bold text-black">{pageTitle}</h1>
               <p className="text-xs text-grey-600 mt-1">
-                Showing {products.length} of {totalCount} verified items
+                {products.length > 0 ? `Showing ${products.length} of ${totalCount} verified items` : 'Showing items related to your search'}
               </p>
             </div>
 
@@ -648,43 +626,59 @@ export default function ListingPage() {
                 ))}
               </div>
             ) : products.length === 0 ? (
-              <div className="py-16 text-center bg-mist-50 rounded-xl border border-mist-300 p-6 sm:p-10 space-y-4">
-                <div className="w-12 h-12 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center mx-auto">
-                  <Search className="w-6 h-6" />
-                </div>
-                <h2 className="font-display text-xl font-bold text-black">
-                  No products found{searchQuery ? ` for "${searchQuery}"` : ''}
-                </h2>
+              <div className="space-y-8">
+                {similar.length > 0 ? (
+                  <section>
+                    <div className="flex items-center gap-2 mb-1">
+                      <Sparkles className="w-4 h-4 text-marigold-500" />
+                      <h2 className="font-display text-xl font-bold text-black">
+                        {searchQuery ? `Similar items you may like` : 'Items you may like'}
+                      </h2>
+                    </div>
+                    {searchQuery && (
+                      <p className="text-xs text-grey-600 mb-4">
+                        Handpicked items related to &ldquo;{searchQuery}&rdquo;. Try a different keyword or browse a popular search below.
+                      </p>
+                    )}
+                    <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5">
+                      {similar.map((p) => (
+                        <ProductCard key={p.id} product={p} />
+                      ))}
+                    </div>
+                  </section>
+                ) : (
+                  <div className="py-10 text-center bg-mist-50 rounded-xl border border-mist-300 p-6 space-y-3">
+                    <div className="w-12 h-12 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center mx-auto">
+                      <Search className="w-6 h-6" />
+                    </div>
+                    <p className="text-xs text-grey-600 max-w-md mx-auto">
+                      Try another keyword, clear active filters, or explore popular searches below.
+                    </p>
+                    {activeChips.length > 0 && (
+                      <button type="button" onClick={resetFilters} className="btn-primary text-xs">
+                        Clear Filters
+                      </button>
+                    )}
+                  </div>
+                )}
                 {didYouMean && (
                   <p className="text-sm text-grey-700">
                     Did you mean{' '}
-                    <button
-                      type="button"
-                      onClick={() => navigate(`/search?q=${encodeURIComponent(didYouMean)}`)}
-                      className="font-bold text-brand-700 underline underline-offset-2"
-                    >
+                    <button type="button" onClick={() => navigate(`/search?q=${encodeURIComponent(didYouMean)}`)} className="font-bold text-brand-700 underline underline-offset-2">
                       {didYouMean}
                     </button>
                     ?
                   </p>
                 )}
-                <p className="text-xs text-grey-600 max-w-md mx-auto">
-                  Try another keyword, clear active filters, or explore popular searches below.
-                </p>
-                {activeChips.length > 0 && (
-                  <button type="button" onClick={resetFilters} className="btn-primary text-xs">
-                    Clear Filters
-                  </button>
-                )}
                 {popularKeywords.length > 0 && (
                   <div className="pt-4 border-t border-mist-200">
-                    <div className="text-[11px] uppercase font-bold text-grey-500 mb-2 flex items-center justify-center gap-1">
+                    <div className="text-[11px] uppercase font-bold text-grey-500 mb-2 flex items-center gap-1">
                       <TrendingUp className="w-3.5 h-3.5 text-brand-700" /> Popular Searches
                     </div>
-                    <div className="flex flex-wrap justify-center gap-1.5">
+                    <div className="flex flex-wrap gap-1.5">
                       {popularKeywords.map((k) => (
                         <Link
-                          key={k.id}
+                          key={k.term}
                           to={`/search?q=${encodeURIComponent(k.term)}`}
                           className="px-3 py-1 rounded-full bg-white border border-mist-300 text-xs font-semibold text-grey-700 hover:border-brand-600 hover:text-brand-700"
                         >

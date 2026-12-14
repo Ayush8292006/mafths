@@ -140,6 +140,7 @@ export default function HomePage() {
         <ScrollReveal variant="fade-up" delay={0.1}>
           <CategoryProductRail
             title="Top Curated Picks for You"
+            keywords={['top picks','best sellers','new arrivals','handmade','gifts']}
             subtitle="Algorithmically Selected For Discerning Taste"
             products={featured}
             viewAllLink="/search?filter=top-picks"
@@ -159,6 +160,7 @@ export default function HomePage() {
         <ScrollReveal variant="fade-up" delay={0.1}>
           <CategoryProductRail
             title="Handloom Linen & Tailored Menswear"
+            keywords={['linen shirt','kurta','menswear','handloom','trousers']}
             subtitle="Department Showcase • 01"
             categorySlug="mens-fashion"
             products={mensFashion}
@@ -178,6 +180,7 @@ export default function HomePage() {
         <ScrollReveal variant="fade-up" delay={0.1}>
           <CategoryProductRail
             title="Master Weaves: Varanasi & Chanderi Silks"
+            keywords={['silk saree','chanderi','banarasi','festive dress','dupatta']}
             subtitle="Department Showcase • 02"
             categorySlug="womens-fashion"
             products={womensFashion}
@@ -202,6 +205,7 @@ export default function HomePage() {
         <ScrollReveal variant="fade-up" delay={0.1}>
           <CategoryProductRail
             title="Audiophile Equipment & Minimalist Tech"
+            keywords={['headphones','speakers','watch','earbuds','smart gadgets']}
             subtitle="Department Showcase • 03"
             categorySlug="electronics"
             products={electronics}
@@ -219,6 +223,7 @@ export default function HomePage() {
         <ScrollReveal variant="fade-up" delay={0.1}>
           <CategoryProductRail
             title="Recently Viewed & Trending Across India"
+            keywords={['home decor','kitchenware','cookware','furniture','bedsheets']}
             subtitle="Live Community Activity"
             categorySlug="home-kitchen"
             products={homeKitchen}

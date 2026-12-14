@@ -43,7 +43,7 @@ export function createApp() {
   app.use('/api/auth/forgot-password', limiter(60 * 60_000, 10));
   app.use(authenticate);
   app.get('/api/health', (_req, res) => res.json({ ok: true }));
-  app.get('/api/public-settings', asyncH(async (_req, res) => { const s = await getSettings(); res.json({ platformName: s.platformName, supportEmail: s.supportEmail, codEnabled: s.codEnabled, coinsEnabled: s.coinsEnabled, coinRedemptionCap: s.coinRedemptionCap, returnWindowDays: s.returnWindowDays, payoutCycle: s.payoutCycle || 'Weekly', razorpayMode: config.razorpay.keyId.startsWith('rzp_live_') ? 'live' : 'test' }); }));
+  app.get('/api/public-settings', asyncH(async (_req, res) => { const s = await getSettings(); res.json({ platformName: s.platformName, supportEmail: s.supportEmail, codEnabled: s.codEnabled, coinsEnabled: s.coinsEnabled, coinRedemptionCap: s.coinRedemptionCap, coinEarnRate: s.coinEarnRate, coinExpiryDays: s.coinExpiryDays, coinSignupBonus: s.coinSignupBonus, coinReviewBonus: s.coinReviewBonus, returnWindowDays: s.returnWindowDays, payoutCycle: s.payoutCycle || 'Weekly', razorpayMode: config.razorpay.keyId.startsWith('rzp_live_') ? 'live' : 'test' }); }));
   app.get('/api/leaderboard', asyncH(async (_req, res) => {
     const rows = await db
       .select({ userId: customers.userId, name: users.name, points: customers.coinBalance })

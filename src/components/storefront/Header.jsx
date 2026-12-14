@@ -80,7 +80,7 @@ export default function Header() {
   // Search state
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
-  const [suggestions, setSuggestions] = useState({ products: [], categories: [], vendors: [] });
+  const [suggestions, setSuggestions] = useState({ products: [], categories: [], vendors: [], isSimilar: false });
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
   const [tempPincode, setTempPincode] = useState(deliveryPincode);
@@ -125,10 +125,13 @@ export default function Header() {
     }
     const timer = setTimeout(() => {
       api.get(`/catalog/suggest?q=${encodeURIComponent(q)}`).then((res) => {
+        const direct = (res?.products || []).map(normalizeProduct);
+        const similar = direct.length === 0 ? (res?.similar || []).map(normalizeProduct) : [];
         setSuggestions({
-          products: (res?.products || []).map(normalizeProduct),
+          products: direct.length ? direct : similar,
           categories: res?.categories || [],
           vendors: res?.vendors || [],
+          isSimilar: direct.length === 0 && similar.length > 0,
         });
       }).catch(() => {});
     }, 220);
@@ -358,7 +361,7 @@ export default function Header() {
                   {suggestions.products.length > 0 && (
                     <div>
                       <div className="px-3 py-1.5 bg-mist-50 text-[10px] font-bold uppercase tracking-wider text-grey-500 flex justify-between">
-                        <span>Products</span>
+                        <span>{suggestions.isSimilar ? 'Similar items you may like' : 'Products'}</span>
                         <span>Enter to see all</span>
                       </div>
                       <div className="divide-y divide-mist-100">
@@ -442,7 +445,7 @@ export default function Header() {
                 </div>
               ) : (
                 <div className="p-4 text-center text-xs text-grey-500">
-                  No instant matches for "{searchQuery}". Press <strong>Enter</strong> to search with suggestions.
+                  Press <strong>Enter</strong> to see items related to &ldquo;{searchQuery}&rdquo;.
                 </div>
               )}
             </div>

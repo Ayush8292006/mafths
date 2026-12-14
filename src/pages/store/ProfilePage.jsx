@@ -17,18 +17,27 @@ import {
   Gift,
   Instagram,
   Coins,
+  Ticket,
+  Copy,
+  Check,
 } from 'lucide-react';
 import { formatPrice } from '../../lib/utils';
 
 export default function ProfilePage() {
-  const { user, addresses } = useAuthStore();
+  const { user, addresses = [] } = useAuthStore();
+  const [copiedCode, setCopiedCode] = useState('');
+  const copyCode = (code) => {
+    try { navigator.clipboard?.writeText(code); } catch { /* ignore */ }
+    setCopiedCode(code);
+    setTimeout(() => setCopiedCode(''), 1800);
+  };
   const [searchParams, setSearchParams] = useSearchParams();
   const initialTab = searchParams.get('tab') || 'orders';
   const [activeTab, setActiveTab] = useState(initialTab);
 
   useEffect(() => {
     const t = searchParams.get('tab');
-    if (t && ['orders', 'coins', 'addresses'].includes(t)) setActiveTab(t);
+    if (t && ['orders', 'coins', 'addresses', 'coupons', 'giftcards'].includes(t)) setActiveTab(t);
   }, [searchParams]);
 
   const [settings, setSettings] = useState({ coinsEnabled: true, coinEarnRate: 2, coinRedemptionCap: 20 });
@@ -58,6 +67,8 @@ export default function ProfilePage() {
     { to: '/partner-with-us', icon: Store, title: 'Sell on MAFTH', text: 'Open your own shop and reach buyers across India', tone: 'bg-brand-700 text-white' },
     { to: '/help', icon: HelpCircle, title: 'Help Centre', text: 'Orders, returns, refunds & email support', tone: 'bg-brand-50 text-brand-700' },
     settings.leaderboardVisible && { to: '/leaderboard', icon: Trophy, title: 'Top Buyers', text: 'See the Top 20 leaderboard and your rank', tone: 'bg-marigold-100 text-marigold-700' },
+    { onClick: () => selectTab('coupons'), icon: Ticket, title: 'Coupons', text: 'Codes you can apply at checkout', tone: 'bg-brand-50 text-brand-700' },
+    { onClick: () => selectTab('giftcards'), icon: Gift, title: 'Gift Cards', text: 'Your MAFTH gift cards', tone: 'bg-marigold-100 text-marigold-700' },
     { onClick: openOffers, icon: Gift, title: 'Offers & Launches', text: 'New launches, brand deals & coupons', tone: 'bg-marigold-400 text-black' },
   ].filter(Boolean);
 
@@ -72,7 +83,7 @@ export default function ProfilePage() {
               aria-hidden="true"
               className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-brand-600 bg-brand-50 text-brand-700 font-bold text-lg sm:text-xl flex items-center justify-center flex-shrink-0"
             >
-              {(user.name || 'U').split(' ').filter(Boolean).map((p) => p[0]).join('').slice(0, 2).toUpperCase()}
+              {(user?.name || 'U').split(' ').filter(Boolean).map((p) => p[0]).join('').slice(0, 2).toUpperCase()}
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -110,7 +121,7 @@ export default function ProfilePage() {
         </div>
 
         {/* Quick access */}
-        <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-4">
+        <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3 mb-4">
           {quickLinks.map((q) => {
             const inner = (
               <>
@@ -169,6 +180,26 @@ export default function ProfilePage() {
           >
             <MapPin className="w-4 h-4" />
             <span>Saved Addresses</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => selectTab('coupons')}
+            className={`py-3 px-3 sm:px-4 border-b-2 transition-colors flex items-center gap-2 whitespace-nowrap ${
+              activeTab === 'coupons' ? 'border-brand-600 text-black' : 'border-transparent text-grey-500 hover:text-black'
+            }`}
+          >
+            <Ticket className="w-4 h-4" />
+            <span>Coupons</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => selectTab('giftcards')}
+            className={`py-3 px-3 sm:px-4 border-b-2 transition-colors flex items-center gap-2 whitespace-nowrap ${
+              activeTab === 'giftcards' ? 'border-brand-600 text-black' : 'border-transparent text-grey-500 hover:text-black'
+            }`}
+          >
+            <Gift className="w-4 h-4" />
+            <span>Gift Cards</span>
           </button>
           <Link to="/wallet" className="py-3 px-3 sm:px-4 border-b-2 border-transparent text-grey-500 hover:text-black transition-colors flex items-center gap-2 whitespace-nowrap">
             <span>MAFTH Wallet</span>
@@ -237,6 +268,42 @@ export default function ProfilePage() {
                 )}
               </div>
             </div>
+          </div>
+        )}
+
+        {/* Tab: Coupons */}
+        {activeTab === 'coupons' && (
+          <div className="grid sm:grid-cols-2 gap-4">
+            {[
+              { code: 'MAFTH10', title: '10% off your order', text: 'Welcome discount, applied on the cart value at checkout.' },
+              { code: 'FESTIVE500', title: '₹500 off', text: 'Festive saving on eligible orders. Enter the code at checkout.' },
+            ].map((c) => (
+              <div key={c.code} className="p-5 rounded-xl border border-dashed border-brand-300 bg-brand-50/40 flex items-center justify-between gap-4">
+                <div className="min-w-0">
+                  <div className="text-sm font-bold text-black">{c.title}</div>
+                  <p className="text-[11px] text-grey-600 mt-0.5">{c.text}</p>
+                  <div className="mt-2 inline-block font-mono text-xs font-bold tracking-wider px-2.5 py-1 rounded bg-white border border-mist-300">{c.code}</div>
+                </div>
+                <button type="button" onClick={() => copyCode(c.code)} className="btn-ghost text-xs flex-shrink-0">
+                  {copiedCode === c.code ? <><Check className="w-3.5 h-3.5" /> Copied</> : <><Copy className="w-3.5 h-3.5" /> Copy</>}
+                </button>
+              </div>
+            ))}
+            <p className="sm:col-span-2 text-[11px] text-grey-500">Apply a code in your bag or on the checkout page. One coupon can be used per order.</p>
+          </div>
+        )}
+
+        {/* Tab: Gift Cards */}
+        {activeTab === 'giftcards' && (
+          <div className="max-w-xl p-6 rounded-xl border border-mist-300 bg-mist-50 text-center space-y-3">
+            <span className="w-12 h-12 rounded-full bg-marigold-100 text-marigold-700 flex items-center justify-center mx-auto">
+              <Gift className="w-6 h-6" />
+            </span>
+            <h2 className="font-display text-lg font-bold text-black">MAFTH Gift Cards</h2>
+            <p className="text-xs text-grey-600">
+              You don't have any gift cards yet. Gift cards you receive will appear here so you can use them at checkout.
+            </p>
+            <Link to="/help" className="btn-ghost text-xs inline-flex">Need help? Visit Help Centre</Link>
           </div>
         )}
 
